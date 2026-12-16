@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ChessLab · Oyun daveti</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #121211; color: #F2F0EA; padding: 24px;
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { width: 100%; max-width: 380px; }
+  .brand { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; margin: 0 0 24px; }
+  .brand span { font-weight: 400; color: #C9A57F; }
+  .card { background: #1F1E1C; border: 1px solid #34322E; border-radius: 18px; padding: 20px; }
+  h1 { font-size: 19px; font-weight: 600; margin: 0 0 6px; }
+  p { margin: 0 0 16px; color: #D0CCC2; font-size: 14.5px; }
+  .code { font: 600 15px ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.12em; color: #F2F0EA; }
+  a.button {
+    display: block; text-align: center; text-decoration: none; font-weight: 600;
+    background: #C9A57F; color: #2A2116; border-radius: 14px; padding: 14px; min-height: 48px;
+  }
+  a.button:focus-visible { outline: 3px solid #F2F0EA; outline-offset: 3px; }
+  .note { margin: 14px 0 0; font-size: 13px; color: #A29E94; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <p class="brand" aria-label="ChessLab">Chess<span>Lab</span></p>
+  <section class="card" id="invite">
+    <h1>Bir oyuna davet edildin</h1>
+    <p>Davet kodu: <span class="code" id="code"></span></p>
+    <a class="button" id="open" href="#">ChessLab'de aç</a>
+    <p class="note">Bağlantıyı açmak için telefonunda ChessLab yüklü olmalı.</p>
+  </section>
+  <section class="card hidden" id="missing">
+    <h1>Sayfa bulunamadı</h1>
+    <p>Bu bağlantı bir ChessLab daveti değil.</p>
+  </section>
+</main>
+<script>
+  // /i/CODE opens the app at the same path: the Android intent (with the
+  // package, so the browser offers it) or the custom scheme elsewhere.
+  var m = location.pathname.match(/^\/i\/([A-Za-z2-9]{6})\/?$/);
+  if (m) {
+    var code = m[1].toUpperCase();
+    document.getElementById("code").textContent = code;
+    var android = /Android/i.test(navigator.userAgent);
+    document.getElementById("open").href = android
+      ? "intent://open/i/" + code + "#Intent;scheme=chesslab;package=com.mfurkanozcelik.chesslab;end"
+      : "chesslab://open/i/" + code;
+  } else {
+    document.getElementById("invite").classList.add("hidden");
+    document.getElementById("missing").classList.remove("hidden");
+  }
+</script>
+</body>
+</html>
